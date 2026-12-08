@@ -25,7 +25,9 @@ describe('Document is available', () => {
 });
 describe('docCookies', () => {
   beforeEach(() => {
+    // a cookie with a domain and one without are separate cookies, so expire both
     document.cookie = 'COOKIE=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    document.cookie = `COOKIE=; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=${HT.cookies_domain}; path=/`;
   });
   describe('getItem', () => {
     test('gets value of cookie from document.cookie', () => {
@@ -50,7 +52,7 @@ describe('docCookies', () => {
     test('removes cookie with given name/key', () => {
       //set up a cookie
       expect(document.cookie).toEqual('');
-      document.cookie = 'COOKIE=cookie; path=/';
+      document.cookie = `COOKIE=cookie; domain=${HT.cookies_domain}; path=/`;
       expect(document.cookie).toContain('COOKIE=cookie');
 
       //now test removeItem
