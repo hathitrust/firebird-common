@@ -39,7 +39,7 @@
   }
 
   let message = `<i class="fa-regular fa-snowflake" aria-hidden="true"></i> The HathiTrust User Support team is out of the office
-            during the United States holidays through January 3rd. The team is still receiving patron messages at
+            during the United States holidays through January 3rd. The team will still receive any messages you send to
             <a href="mailto:support@hathitrust.org">support@hathitrust.org</a>, but you should expect a delay in
             response during this time. Thanks for your patience.`;
   $effect(() => {
